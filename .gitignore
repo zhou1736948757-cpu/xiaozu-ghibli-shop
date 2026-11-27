@@ -1,0 +1,9 @@
+# Exclude internal design drafts, prompt specs, and OS/editor clutter
+concepts/
+CODEX_PROMPT.md
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+.env
+.env.*

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>小祖的独立开发与学术效率工具常备册 · 离线版</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 48px 24px;
+      background: #181818;
+      color: #F4F4F2;
+      font-family: "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif;
+      line-height: 1.65;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    header {
+      padding-bottom: 24px;
+      margin-bottom: 32px;
+      border: 1px solid #313131;
+      background: #1F1F1F;
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 4px;
+      background: #272727;
+      color: #8FBEA8;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 30px; line-height: 36px; margin: 0 0 12px; font-weight: 600; }
+    h2 { font-size: 20px; line-height: 28px; margin: 32px 0 12px; font-weight: 600; color: #FFFFFF; }
+    p { font-size: 16px; line-height: 24px; color: #C6C6C2; margin: 0 0 12px; }
+    .card {
+      background: #1F1F1F;
+      border: 1px solid #313131;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .card h3 { font-size: 16px; line-height: 24px; margin: 0 0 8px; color: #FFFFFF; }
+    .card p { font-size: 14px; line-height: 20px; margin: 0; }
+    footer { margin-top: 48px; font-size: 12px; color: #8A8A86; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="tag">暗号【木漏日】解锁 · 离线常备版</span>
+      <h1>小祖的独立开发与学术效率工具常备册</h1>
+      <p>整理者：callme小祖 · 零外部依赖单文件离线版，可直接保存在桌面或手机随时查阅。</p>
+    </header>
+
+    <h2>一、文献检索与循证核实工作流</h2>
+    <div class="card">
+      <h3>1. 原始证据优先三步查证法</h3>
+      <p>遇到健康、理财或政策结论先查系统综述（Cochrane / PubMed Meta 分析）与部委官网原文，避开二道贩子截图；用 Zotero 配合 DOI 自动抓取元数据，阅读笔记统一记录「样本量 · 对照方式 · 绝对风险差」。</p>
+    </div>
+    <div class="card">
+      <h3>2. 本地优先知识归档结构</h3>
+      <p>所有核心笔记采用纯 Markdown 文件夹管理，按「01 进行中项目 / 02 领域常青卡片 / 03 原始文献归档 / 04 已发布造物」四层划分，任何软件停服都不影响全文检索。</p>
+    </div>
+
+    <h2>二、独立开发轻量化技术栈清单</h2>
+    <div class="card">
+      <h3>3. 零 CDN 跨网可访问前端打包准则</h3>
+      <p>静态站点把核心运行时（如 Three.js、字体子集与图标 SVG）全部随仓内联或相对路径托管，彻底规避外部字体与公共 CDN 在不同网络环境下的首屏阻塞。</p>
+    </div>
+    <div class="card">
+      <h3>4. 本地 AI 角色与 Raw RAG 调优要点</h3>
+      <p>导入长对话记录时按语义轮次切片（每片保留上下文发言人标签与时间戳），将高频口癖拆进少样本示例而非塞满系统提示词，详见开源桌面端 DeepSeek Persona v0.1.5。</p>
+    </div>
+
+    <footer>
+      整理自 callme小祖 · 浮岛书屋与造物工坊。欢迎在 Bilibili 与 GitHub 关注后续更新。
+    </footer>
+  </main>
+</body>
+</html>

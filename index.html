@@ -1,0 +1,2191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>callme小祖 · 浮岛书屋与造物工坊</title>
+  <meta
+    name="description"
+    content="少而精的东西，放在云上的小屋里。callme小祖 的立体浮岛书屋：收录 774 条实证《高性价比人生指南》、私藏效率常备册与开源桌面端 DeepSeek Persona v0.1.5。"
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%236A9FD4'/%3E%3Cpath d='M12 37 L32 23 L52 37 L32 51 Z' fill='%2385B562'/%3E%3Cpath d='M22 34 V20 L32 14 L42 20 V34 Z' fill='%23FAF2DF'/%3E%3Ccircle cx='21' cy='36' r='3.5' fill='%23C8402E'/%3E%3C/svg%3E"
+  />
+  <style>
+    @font-face {
+      font-family: 'Noto Serif SC Local';
+      font-style: normal;
+      font-weight: 300 700;
+      font-display: swap;
+      src: url('./vendor/fonts/noto-serif-sc.woff2') format('woff2');
+    }
+
+    @font-face {
+      font-family: 'Manrope';
+      font-style: normal;
+      font-weight: 400 700;
+      font-display: swap;
+      src: url('./vendor/fonts/manrope-latin.woff2') format('woff2');
+    }
+
+    @font-face {
+      font-family: 'Geist Mono';
+      font-style: normal;
+      font-weight: 400 700;
+      font-display: swap;
+      src: url('./vendor/fonts/geist-mono-latin.woff2') format('woff2');
+    }
+
+    :root {
+      --serif: 'Noto Serif SC Local', "Yu Mincho", "BIZ UDPMincho Medium", Georgia, serif;
+      --sans: 'Manrope', "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+      --mono: 'Geist Mono', monospace;
+
+      --ink: #232F3E;
+      --ink-warm: #3E2E20;
+      --ink-sub: #586576;
+      --ink-muted: #7C8898;
+      --vermilion: #B83A2A;
+      --ochre: #D69B3A;
+      --ease-film: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #6CA9DF;
+      color: var(--ink);
+      font-family: var(--serif);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      user-select: none;
+    }
+
+    /* Hidden SVG Filter Defs for True Handmade Deckle-Torn Washi Paper & Subtle Fiber Texture */
+    .svg-defs {
+      position: absolute;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+    }
+
+    #canvas-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+    }
+
+    #canvas-wrap canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    /* Shared 3% Paper Grain ("One Film Stock") */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      z-index: 48;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+    }
+
+    .cloud-veil {
+      position: fixed;
+      inset: 0;
+      z-index: 44;
+      pointer-events: none;
+      background: rgba(247, 244, 236, 0.84);
+      opacity: 0;
+      transition: opacity 420ms var(--ease-film);
+    }
+
+    .cloud-veil.passing {
+      opacity: 1;
+    }
+
+    /* Quiet Top Sky Chrome */
+    .sky-topbar {
+      position: fixed;
+      top: 24px;
+      left: 34px;
+      right: 34px;
+      z-index: 32;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .sky-brand {
+      pointer-events: auto;
+      appearance: none;
+      border: none;
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      color: #FFFDF8;
+      text-shadow: 0 2px 14px rgba(24, 56, 104, 0.52);
+      transition: opacity 280ms var(--ease-film), transform 280ms var(--ease-film);
+    }
+
+    .sky-brand:hover {
+      opacity: 0.88;
+      transform: translateY(-1px);
+    }
+
+    .sky-brand-title {
+      display: block;
+      font-family: var(--serif);
+      font-size: 25px;
+      line-height: 30px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+    }
+
+    .sky-brand-sub {
+      display: block;
+      margin-top: 4px;
+      font-family: var(--serif);
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 400;
+      letter-spacing: 0.16em;
+      opacity: 0.92;
+    }
+
+    .sky-langs {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #243448;
+      text-shadow: 0 1px 12px rgba(255, 255, 255, 0.95), 0 0 18px rgba(255, 255, 255, 0.85);
+      font-family: var(--serif);
+      font-size: 13px;
+      letter-spacing: 0.06em;
+    }
+
+    .sky-lang-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      padding: 2px 4px;
+      cursor: pointer;
+      opacity: 0.72;
+      transition: opacity 220ms var(--ease-film);
+    }
+
+    .sky-lang-btn:hover,
+    .sky-lang-btn.active {
+      opacity: 1;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* Real-Time 3D-Projected SVG Hairline Leader Layer */
+    .leader-svg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 15;
+      pointer-events: none;
+    }
+
+    .leader-path {
+      fill: none;
+      stroke: rgba(255, 250, 238, 0.88);
+      stroke-width: 1.05;
+      filter: drop-shadow(0 1px 5px rgba(32, 58, 96, 0.34));
+      transition: stroke 260ms var(--ease-film), stroke-width 260ms var(--ease-film);
+    }
+
+    .leader-path.dark-ink {
+      stroke: rgba(46, 62, 82, 0.56);
+      filter: drop-shadow(0 1px 6px rgba(255, 255, 255, 0.7));
+    }
+
+    .leader-path.active {
+      stroke: #FFF6D2;
+      stroke-width: 1.65;
+      filter: drop-shadow(0 0 8px rgba(255, 212, 118, 0.65));
+    }
+
+    .beacon-halo {
+      fill: rgba(255, 222, 136, 0.42);
+    }
+
+    .beacon-core {
+      fill: #FFF8E4;
+      stroke: rgba(196, 134, 48, 0.72);
+      stroke-width: 1;
+    }
+
+    /* ==========================================================================
+       STATE 1: PANORAMIC MUSEUM CAPTIONS & POETIC CLOUD-SEA TAGLINE
+       ========================================================================== */
+    .home-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 18;
+      pointer-events: none;
+      transition: opacity 420ms var(--ease-film);
+    }
+
+    body:not([data-scene="home"]) .home-overlay {
+      opacity: 0;
+      pointer-events: none !important;
+    }
+
+    .museum-label {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: auto;
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 6px 10px;
+      font-family: var(--serif);
+      font-size: 17px;
+      line-height: 24px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: #223042;
+      text-shadow: 0 1px 14px rgba(255, 253, 246, 0.96), 0 0 26px rgba(255, 253, 246, 0.88);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 240ms var(--ease-film);
+      will-change: transform;
+    }
+
+    body:not([data-scene="home"]) .museum-label {
+      pointer-events: none;
+    }
+
+    .museum-label .num {
+      font-family: var(--serif);
+      font-size: 15px;
+      font-weight: 400;
+      margin-right: 7px;
+      opacity: 0.85;
+    }
+
+    .museum-label:hover,
+    .museum-label.hovered {
+      color: #8E4618;
+    }
+
+    .home-poetic-corner {
+      position: fixed;
+      left: 38px;
+      bottom: 30px;
+      max-width: 500px;
+      color: var(--ink);
+      text-shadow: 0 1px 14px rgba(255, 253, 248, 0.94);
+    }
+
+    .home-poetic-title {
+      font-family: var(--serif);
+      font-size: 22px;
+      line-height: 34px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+    }
+
+    .home-poetic-meta {
+      margin-top: 6px;
+      font-family: var(--serif);
+      font-size: 13px;
+      line-height: 20px;
+      letter-spacing: 0.1em;
+      color: var(--ink-sub);
+    }
+
+    .home-dive-cue {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      pointer-events: auto;
+      appearance: none;
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      text-shadow: 0 1px 10px rgba(255, 255, 255, 0.92);
+      cursor: pointer;
+      transition: transform 300ms var(--ease-film);
+    }
+
+    .home-dive-cue:hover {
+      transform: translate(-50%, 3px);
+    }
+
+    .dive-hairline {
+      width: 1px;
+      height: 28px;
+      background: rgba(36, 48, 63, 0.45);
+    }
+
+    /* ==========================================================================
+       STATE 2: HAND-TORN DECKLE WASHI SCROLL (SHELF CATALOG -> BOOK DETAIL)
+       ========================================================================== */
+    .washi-stage {
+      position: fixed;
+      top: 50%;
+      right: max(4.2vw, 38px);
+      width: min(528px, 45vw);
+      z-index: 26;
+      transform: translateY(-48%) translateX(24px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 520ms var(--ease-film), transform 560ms var(--ease-film);
+      user-select: text;
+    }
+
+    body[data-scene="materials"] .washi-stage {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(-50%) translateX(0);
+    }
+
+    /* Left Protruding Handmade Book-Spine Index Tabs (matching opus_codex_02!) */
+    .washi-spine-tabs {
+      position: absolute;
+      left: -35px;
+      top: 46px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 3;
+    }
+
+    .spine-tab {
+      appearance: none;
+      border: 1px solid rgba(176, 146, 102, 0.42);
+      border-right: none;
+      background: linear-gradient(90deg, #EFE2C6 0%, #F7EFE0 100%);
+      color: #5C4932;
+      width: 36px;
+      padding: 14px 6px;
+      border-radius: 6px 0 0 6px;
+      font-family: var(--serif);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      writing-mode: vertical-rl;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: -6px 6px 16px rgba(56, 78, 114, 0.14);
+      transition: transform 240ms var(--ease-film), background 240ms var(--ease-film), color 240ms var(--ease-film);
+    }
+
+    .spine-tab:hover {
+      transform: translateX(-2px);
+      color: #2D2114;
+    }
+
+    .spine-tab.active {
+      background: linear-gradient(90deg, #F6E6C2 0%, #FCF8EE 100%);
+      color: #7D4416;
+      font-weight: 600;
+      border-color: rgba(208, 148, 62, 0.65);
+    }
+
+    /* Deckle-Torn Washi Paper Backdrop Layer (used in 'detail' view; swaps to Wooden Rack in 'shelf' view!) */
+    .washi-stage[data-view="shelf"] {
+      width: min(566px, 47.5vw);
+    }
+
+    .washi-paper-shell {
+      position: relative;
+      padding: 26px 30px 24px;
+      max-height: 86dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .washi-stage[data-view="shelf"] .washi-paper-shell {
+      padding: 0;
+      border-radius: 9px;
+      border: 2px solid #58361A;
+      background: linear-gradient(180deg, #B57E49 0%, #946030 52%, #764920 100%);
+      box-shadow:
+        0 34px 68px -16px rgba(28, 44, 74, 0.46),
+        0 0 0 1px rgba(255, 228, 186, 0.25),
+        inset 0 2px 1px rgba(255, 234, 198, 0.52);
+      overflow: hidden;
+    }
+
+    .washi-stage[data-view="shelf"] .washi-deckle-bg,
+    .washi-stage[data-view="shelf"] .washi-gold-lip {
+      display: none;
+    }
+
+    .washi-stage[data-view="shelf"] .spine-tab {
+      background: linear-gradient(90deg, #8C582B 0%, #A97240 100%);
+      color: #FBF1DF;
+      border-color: #5C3819;
+      box-shadow: -5px 6px 14px rgba(28, 18, 8, 0.28);
+    }
+
+    .washi-stage[data-view="shelf"] .spine-tab.active {
+      background: linear-gradient(90deg, #DFB06A 0%, #F5DEB0 100%);
+      color: #4B2B10;
+      border-color: #8E5B28;
+    }
+
+    .washi-deckle-bg {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse at 20% 15%, rgba(255, 253, 247, 0.96), rgba(245, 237, 221, 0.92) 70%, rgba(238, 228, 208, 0.90) 100%);
+      box-shadow: 0 32px 64px -18px rgba(46, 74, 118, 0.30), inset 0 0 36px rgba(255, 251, 240, 0.75);
+      filter: url(#washi-deckle-filter);
+      border-radius: 4px;
+    }
+
+    /* Hand-gilded warm ochre top border strip from opus_codex_02 */
+    .washi-gold-lip {
+      position: absolute;
+      top: 0;
+      left: 2px;
+      right: 2px;
+      height: 6px;
+      background: linear-gradient(90deg, #DFA445 0%, #ECC06B 48%, #D49535 100%);
+      filter: url(#washi-deckle-filter);
+      opacity: 0.92;
+      pointer-events: none;
+    }
+
+    .washi-scroll-inner {
+      overflow-y: auto;
+      max-height: calc(86dvh - 50px);
+      padding-right: 4px;
+      scrollbar-width: thin;
+    }
+
+    .washi-stage[data-view="shelf"] .washi-scroll-inner {
+      max-height: 86dvh;
+      padding-right: 0;
+    }
+
+    .washi-scroll-inner::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .washi-scroll-inner::-webkit-scrollbar-thumb {
+      background: rgba(148, 124, 92, 0.32);
+      border-radius: 4px;
+    }
+
+    /* Top Extending Hairline Kicker ("01 整理的资料 · 书架 ───────────────── 返回全景") */
+    .editorial-kicker {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--serif);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      color: #465364;
+    }
+
+    .editorial-kicker-line {
+      flex: 1;
+      height: 1px;
+      background: rgba(58, 72, 90, 0.24);
+    }
+
+    .quiet-text-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #546274;
+      font-family: var(--serif);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      padding: 2px 4px;
+      transition: color 220ms var(--ease-film);
+    }
+
+    .quiet-text-btn:hover {
+      color: #8E4618;
+    }
+
+    /* ==========================================================================
+       STAGE 2A: AUTHENTIC GHIBLI WOODEN SHOP DISPLAY RACK ("真正的木质杂货陈列货架")
+       ========================================================================== */
+    .shop-rack-cornice {
+      padding: 12px 16px 10px;
+      background:
+        repeating-linear-gradient(90deg, rgba(255,235,200,0.04) 0 24px, rgba(48,24,8,0.05) 24px 48px),
+        linear-gradient(180deg, #C79058 0%, #A6703B 68%, #89582A 100%);
+      border-bottom: 2px solid #4D2D13;
+      box-shadow: 0 4px 10px rgba(24, 12, 4, 0.36), inset 0 1px 0 rgba(255, 236, 204, 0.52);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Cream & Brass Mounted Shop Plaque on Top Wooden Cornice */
+    .rack-sign-plaque {
+      position: relative;
+      padding: 5px 18px;
+      border-radius: 3px;
+      background: linear-gradient(180deg, #FCF6E8 0%, #EFE2C6 100%);
+      border: 1px solid #6E4720;
+      box-shadow: 0 2px 6px rgba(32, 16, 6, 0.32), inset 0 0 0 1px rgba(206, 162, 92, 0.55);
+      font-family: var(--serif);
+      font-size: 16.5px;
+      font-weight: 600;
+      color: #462810;
+      letter-spacing: 0.08em;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rack-sign-plaque::before,
+    .rack-sign-plaque::after {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #F2CF7E, #9C6D24);
+      border: 1px solid #5E3D14;
+    }
+
+    .rack-search-box {
+      flex: 1;
+      max-width: 176px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: rgba(46, 26, 10, 0.34);
+      border: 1px solid rgba(255, 224, 180, 0.26);
+    }
+
+    .rack-search-box input {
+      width: 100%;
+      min-width: 0;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: #FFF8EC;
+      font-family: var(--serif);
+      font-size: 12px;
+    }
+
+    .rack-search-box input::placeholder {
+      color: rgba(255, 238, 210, 0.68);
+    }
+
+    .rack-close-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 230, 192, 0.38);
+      background: rgba(58, 34, 14, 0.38);
+      color: #FBF1DF;
+      font-family: var(--serif);
+      font-size: 11.5px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 200ms var(--ease-film);
+    }
+
+    .rack-close-btn:hover {
+      background: rgba(58, 34, 14, 0.68);
+    }
+
+    /* Recessed Dark Cedar Tongue-and-Groove Shelf Cubby */
+    .rack-cubby-tier {
+      position: relative;
+      margin: 0 11px;
+      background:
+        radial-gradient(ellipse at 50% 8%, rgba(255, 226, 170, 0.24) 0%, rgba(28, 15, 6, 0.36) 86%),
+        repeating-linear-gradient(
+          90deg,
+          #583920 0px,
+          #52341C 34px,
+          #3D2512 34px,
+          #472C17 36px
+        );
+      border-left: 2px solid #3D2411;
+      border-right: 2px solid #3D2411;
+      box-shadow:
+        inset 0 14px 24px -6px rgba(16, 7, 2, 0.68),
+        inset 12px 0 18px -8px rgba(18, 8, 2, 0.52),
+        inset -12px 0 18px -8px rgba(18, 8, 2, 0.52);
+    }
+
+    /* Row of Physical Standing Merchandise Items inside the Wooden Cubby */
+    .rack-merch-stage {
+      padding: 18px 18px 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 64px;
+      gap: 16px;
+      align-items: end;
+    }
+
+    .rack-merch-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    /* Physical Standing Merchandise Button (3D Book / Kraft Dossier / Stab-Bound Notebook / Box Kit) */
+    .merch-object-btn {
+      position: relative;
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      width: 132px;
+      height: 158px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      filter: drop-shadow(0 8px 12px rgba(16, 8, 2, 0.52));
+      transition: transform 280ms var(--ease-film), filter 280ms var(--ease-film);
+    }
+
+    .merch-object-btn:hover {
+      transform: translateY(-8px) rotate(-1.6deg) scale(1.03);
+      filter: drop-shadow(0 16px 20px rgba(16, 8, 2, 0.62)) drop-shadow(0 0 14px rgba(255, 222, 148, 0.32));
+    }
+
+    /* Hover Pull-Off Prompt Badge */
+    .merch-pull-hint {
+      position: absolute;
+      top: 6px;
+      right: -6px;
+      z-index: 5;
+      padding: 2px 7px;
+      border-radius: 3px;
+      background: #FFF9EB;
+      border: 1px solid #9E6E36;
+      color: #5B3614;
+      font-family: var(--serif);
+      font-size: 10.5px;
+      font-weight: 600;
+      box-shadow: 0 4px 10px rgba(22, 10, 2, 0.35);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 220ms var(--ease-film), transform 220ms var(--ease-film);
+      pointer-events: none;
+    }
+
+    .merch-object-btn:hover .merch-pull-hint {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* --- 4 Distinct Physical Merchandise Visual Designs --- */
+    /* Type A: Thick Clothbound Hardcover Encyclopedia with Cream Obi Belly-Band (腰封) & 3D Page Block */
+    .merch-cover-tome {
+      position: relative;
+      width: 120px;
+      height: 154px;
+      border-radius: 3px 5px 3px 2px;
+      background: linear-gradient(135deg, #62846B 0%, #4C6B54 62%, #3D5945 100%);
+      border: 1px solid #334B39;
+      box-shadow:
+        inset 9px 0 0 rgba(36, 56, 42, 0.58),
+        inset 10px 0 1px rgba(255, 255, 255, 0.24),
+        4px -3px 0 #F6EFE0,
+        5px -4px 0 #DFD5C2,
+        7px -5px 0 #F4ECDC,
+        8px -6px 0 #8F7E66;
+      padding: 12px 10px 44px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      color: #FAF3E3;
+    }
+
+    .merch-tome-frame {
+      width: 100%;
+      height: 100%;
+      border: 1px solid rgba(238, 212, 156, 0.48);
+      padding: 7px 5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .merch-cover-title-light {
+      font-family: var(--serif);
+      font-size: 13.5px;
+      line-height: 18px;
+      font-weight: 600;
+      color: #FFF9EC;
+      letter-spacing: 0.04em;
+    }
+
+    /* Wrap-around Cream Paper Obi Belly-Band (腰封) */
+    .merch-obi-band {
+      position: absolute;
+      left: -1px;
+      right: -1px;
+      bottom: 8px;
+      height: 36px;
+      background: linear-gradient(180deg, #FCF7EA 0%, #EFE4CC 100%);
+      border-top: 1px solid #C8B28B;
+      border-bottom: 1px solid #A89068;
+      box-shadow: 0 3px 6px rgba(20, 12, 4, 0.25);
+      padding: 3px 7px 3px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      overflow: hidden;
+    }
+
+    .merch-obi-text {
+      font-family: var(--serif);
+      font-size: 9.5px;
+      line-height: 13px;
+      color: #4A3822;
+      text-align: left;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .merch-obi-seal {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #B83E2C;
+      color: #FFF7EA;
+      font-family: var(--serif);
+      font-size: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Type B: String-Tied Manila Kraft Archive Envelope (绕线牛皮纸档案袋) */
+    .merch-cover-dossier {
+      position: relative;
+      width: 124px;
+      height: 150px;
+      border-radius: 3px;
+      background:
+        repeating-linear-gradient(0deg, rgba(120,76,32,0.04) 0 2px, transparent 2px 5px),
+        linear-gradient(160deg, #DFB682 0%, #CA9C64 65%, #B68750 100%);
+      border: 1px solid #8A5E30;
+      box-shadow:
+        3px -2px 0 #CE9F67,
+        5px -4px 0 #9A6D3B;
+      padding: 28px 10px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Envelope Top V-Flap Crease */
+    .merch-dossier-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 30px;
+      background: linear-gradient(180deg, #CFA16A 0%, #BE8E56 100%);
+      clip-path: polygon(0 0, 100% 0, 84% 100%, 16% 100%);
+      border-bottom: 1px solid rgba(98, 62, 24, 0.45);
+      filter: drop-shadow(0 2px 3px rgba(56, 32, 10, 0.28));
+    }
+
+    .merch-pasted-label {
+      width: 100%;
+      background: #FCF8EE;
+      border: 1px solid rgba(138, 108, 72, 0.48);
+      padding: 8px 7px;
+      box-shadow: 0 2px 4px rgba(56, 34, 12, 0.14);
+      text-align: center;
+    }
+
+    .merch-cover-title-dark {
+      font-family: var(--serif);
+      font-size: 12.5px;
+      line-height: 17px;
+      font-weight: 600;
+      color: #362617;
+    }
+
+    .merch-red-stamp {
+      align-self: flex-end;
+      transform: rotate(-7deg);
+      border: 1.5px solid #B63A28;
+      color: #B63A28;
+      font-family: var(--serif);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 2px;
+      background: rgba(255, 248, 236, 0.65);
+    }
+
+    /* Type C: Japanese 4-Hole Stab-Bound Indigo Fieldbook (和风四目线装手账) */
+    .merch-cover-stabbook {
+      position: relative;
+      width: 120px;
+      height: 150px;
+      border-radius: 2px 4px 4px 2px;
+      background:
+        radial-gradient(circle at 75% 25%, rgba(124, 162, 198, 0.16), transparent 60%),
+        linear-gradient(145deg, #3A546E 0%, #2A3F54 68%, #203142 100%);
+      border: 1px solid #1B2938;
+      box-shadow:
+        4px -3px 0 #F4EDE0,
+        6px -4px 0 #9E907A;
+      padding: 12px 12px 12px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: stretch;
+    }
+
+    /* Authentic Left White Thread Stab-Binding Spine */
+    .merch-stab-stitches {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 14px;
+      border-right: 1px solid rgba(255, 248, 232, 0.28);
+      background:
+        linear-gradient(180deg,
+          transparent 14%, #FAF3E4 14% 16%, transparent 16% 38%,
+          #FAF3E4 38% 40%, transparent 40% 62%,
+          #FAF3E4 62% 64%, transparent 64% 84%,
+          #FAF3E4 84% 86%, transparent 86%);
+    }
+
+    /* Traditional Vertical Cream Washi Title Slip (题签) */
+    .merch-tanzaku-slip {
+      background: #FCF8EE;
+      border: 1px solid #C8B48E;
+      padding: 5px 5px;
+      writing-mode: vertical-rl;
+      font-family: var(--serif);
+      font-size: 11px;
+      line-height: 14px;
+      font-weight: 600;
+      color: #233242;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      box-shadow: 0 2px 5px rgba(10, 16, 24, 0.35);
+    }
+
+    /* Type D: Terracotta Linen Academic Portfolio Box with Brass Corners (铜角母版礼盒) */
+    .merch-cover-boxkit {
+      position: relative;
+      width: 124px;
+      height: 148px;
+      border-radius: 3px;
+      background: linear-gradient(145deg, #985A42 0%, #7C4530 68%, #653624 100%);
+      border: 1px solid #4E281A;
+      box-shadow:
+        5px -3px 0 #BA8E63,
+        7px -5px 0 #5C3422;
+      padding: 13px 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Tarnished Brass Corner Protectors */
+    .merch-cover-boxkit::before,
+    .merch-cover-boxkit::after {
+      content: '';
+      position: absolute;
+      right: -1px;
+      width: 14px;
+      height: 14px;
+      background: linear-gradient(135deg, #ECC978, #A87C30);
+    }
+    .merch-cover-boxkit::before {
+      top: -1px;
+      clip-path: polygon(0 0, 100% 0, 100% 100%);
+    }
+    .merch-cover-boxkit::after {
+      bottom: -1px;
+      clip-path: polygon(100% 0, 100% 100%, 0 100%);
+    }
+
+    /* Ambient Miniature Shop Props Sitting Beside Merchandise on the Rack */
+    .rack-mini-prop {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 8px rgba(16, 8, 2, 0.48));
+    }
+
+    /* Thick 3D Perspective Wooden Shelf Plank + Front Beam + Brass Price-Tag Holders! */
+    .rack-wood-beam {
+      position: relative;
+      z-index: 3;
+      margin: 0 -2px;
+    }
+
+    /* Top Receding Plank Surface where books rest */
+    .rack-plank-top {
+      height: 11px;
+      background: linear-gradient(180deg, #9B6836 0%, #CFA06A 85%, #E5BA84 100%);
+      box-shadow: inset 0 3px 6px rgba(32, 16, 4, 0.35);
+    }
+
+    /* Front Wooden Beam Face holding Brass Shop Price/Title Tags */
+    .rack-plank-face {
+      min-height: 36px;
+      padding: 4px 18px 5px;
+      background:
+        repeating-linear-gradient(90deg, rgba(255,235,200,0.03) 0 32px, rgba(42,20,6,0.06) 32px 64px),
+        linear-gradient(180deg, #C48E56 0%, #9E6935 60%, #7C4E23 100%);
+      border-top: 1px solid rgba(255, 236, 204, 0.55);
+      border-bottom: 2px solid #4A2B12;
+      box-shadow: 0 8px 16px rgba(16, 7, 2, 0.50);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 64px;
+      gap: 16px;
+      align-items: center;
+    }
+
+    /* Brass-Framed Shop Shelf Price/Name Tag (货架金属卡槽价签牌!) */
+    .brass-shelf-tag {
+      appearance: none;
+      border: 1px solid #6E4A1E;
+      border-radius: 2px;
+      background: linear-gradient(180deg, #FFFDF7 0%, #F2E5C9 100%);
+      box-shadow:
+        0 2px 4px rgba(28, 14, 4, 0.38),
+        inset 0 0 0 1.5px rgba(198, 152, 74, 0.62);
+      padding: 2px 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-family: var(--serif);
+      transition: background-color 200ms var(--ease-film), transform 200ms var(--ease-film);
+    }
+
+    .brass-shelf-tag:hover {
+      background: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    .shelf-tag-name {
+      font-size: 11px;
+      font-weight: 600;
+      color: #3A2512;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .shelf-tag-price {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #9E3824;
+      background: rgba(204, 152, 82, 0.20);
+      padding: 0 4px;
+      border-radius: 2px;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    /* Bottom Wooden Drawer Apron housing the Wax Seal Secret-Code Input */
+    .rack-drawer-apron {
+      padding: 10px 16px 12px;
+      background: linear-gradient(180deg, #9A6634 0%, #7C4E24 100%);
+      border-top: 1px solid rgba(255, 228, 186, 0.32);
+    }
+
+    .rack-drawer-inner {
+      background: linear-gradient(180deg, #FAF3E3 0%, #EFE2C8 100%);
+      border: 1px solid #5C3A1B;
+      border-radius: 4px;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: inset 0 1px 0 #FFFFFF, 0 3px 8px rgba(26, 12, 4, 0.30);
+    }
+
+    /* --- STAGE 2B: SINGLE BOOK DETAIL VIEW (EXACT opus_codex_02 MASTERFRAME!) --- */
+    .detail-title-wrap {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .washi-detail-title {
+      font-family: var(--serif);
+      font-size: 31px;
+      line-height: 40px;
+      font-weight: 500;
+      color: var(--ink);
+      letter-spacing: 0.03em;
+    }
+
+    .washi-detail-meta {
+      margin-top: 5px;
+      font-family: var(--serif);
+      font-size: 14px;
+      letter-spacing: 0.06em;
+      color: #4D5968;
+    }
+
+    /* 3D Multi-Sheet Stacked Open Book Spread (matching opus_codex_02!) */
+    .open-book-3d {
+      margin-top: 16px;
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background:
+        linear-gradient(90deg,
+          #FBF7EC 0%,
+          #FCF9F1 45%,
+          #E8DFCE 49.6%,
+          #B8AA92 50%,
+          #EFE7D7 50.5%,
+          #FCF9F1 55%,
+          #FBF7EC 100%);
+      border: 1px solid #9E8E74;
+      border-radius: 3px;
+      /* Realistic stacked paper sheets on left, right, and bottom! */
+      box-shadow:
+        -3px 2px 0 #F4EDE0,
+        -4px 3px 0 #A8987E,
+        3px 2px 0 #F4EDE0,
+        4px 3px 0 #A8987E,
+        0 5px 0 #EDE4D3,
+        0 6px 0 #9A8A70,
+        0 16px 28px -10px rgba(54, 44, 30, 0.28);
+    }
+
+    .book-leaf {
+      padding: 15px 17px 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 192px;
+    }
+
+    .book-leaf-header {
+      font-family: var(--serif);
+      font-size: 13.5px;
+      line-height: 19px;
+      font-weight: 600;
+      color: #3A3228;
+    }
+
+    .book-watercolor-plate {
+      margin-top: 8px;
+      height: 112px;
+      border-radius: 3px;
+      overflow: hidden;
+      border: 1px solid rgba(156, 140, 114, 0.24);
+      position: relative;
+      background-color: #F8F3E6;
+      background-image: url('./assets/island-watercolor.jpg');
+      background-repeat: no-repeat;
+      background-size: 275%;
+      box-shadow: inset 0 0 18px 6px rgba(251, 247, 236, 0.68);
+    }
+
+    .book-checklist {
+      margin-top: 8px;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-family: var(--serif);
+      font-size: 12px;
+      line-height: 17px;
+      color: #3F382E;
+    }
+
+    .book-checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .chk-sq {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      margin-top: 4px;
+      border: 1px solid #6E604E;
+      flex-shrink: 0;
+    }
+
+    .book-turn-bar {
+      margin-top: 8px;
+      padding-top: 5px;
+      border-top: 1px dashed rgba(138, 120, 92, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--serif);
+      font-size: 11px;
+      color: #786B59;
+    }
+
+    /* Two Crisp Scalloped Perforated Kraft Paper Tickets (matching opus_codex_02 1:1!) */
+    .kraft-tickets-grid {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .kraft-ticket-btn {
+      position: relative;
+      appearance: none;
+      border: none;
+      height: 46px;
+      padding: 0 18px;
+      cursor: pointer;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      color: #2B241B;
+      font-family: var(--serif);
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      background:
+        radial-gradient(circle at 0 11px, transparent 4.5px, #F2E7D1 5px) 0 0 / 14px 22px repeat-y,
+        radial-gradient(circle at 100% 11px, transparent 4.5px, #F2E7D1 5px) 100% 0 / 14px 22px repeat-y,
+        linear-gradient(90deg, #F2E7D1, #F6EEDC 50%, #F2E7D1) 12px 0 / calc(100% - 24px) 100% no-repeat;
+      filter: drop-shadow(0 5px 10px rgba(72, 54, 32, 0.14));
+      transition: transform 240ms var(--ease-film), filter 240ms var(--ease-film);
+    }
+
+    .kraft-ticket-btn::after {
+      content: '';
+      position: absolute;
+      inset: 5px 11px;
+      border: 1px dashed rgba(146, 122, 86, 0.42);
+      pointer-events: none;
+    }
+
+    .kraft-ticket-btn:hover {
+      transform: translateY(-2px);
+      filter: drop-shadow(0 8px 14px rgba(72, 54, 32, 0.22));
+    }
+
+    /* Expandable Format Stamps Tray under Tickets */
+    .format-stamps-tray {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .format-stamp-link {
+      font-family: var(--serif);
+      font-size: 12px;
+      color: #5C3D1E;
+      background: rgba(255, 252, 244, 0.78);
+      border: 1px solid rgba(158, 130, 92, 0.38);
+      padding: 4px 10px;
+      border-radius: 3px;
+      text-decoration: none;
+      transition: background-color 200ms var(--ease-film);
+    }
+
+    .format-stamp-link:hover {
+      background: #FFFFFF;
+    }
+
+    /* Sculpted 3D Botanical Vermilion Wax Seal + Calligraphy Hairline Arrow */
+    .wax-seal-footer {
+      margin-top: 16px;
+      padding-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .wax-svg-wrap {
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 4px 8px rgba(126, 36, 24, 0.32));
+    }
+
+    .wax-calligraphy-line {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid rgba(46, 38, 28, 0.55);
+      padding-bottom: 5px;
+    }
+
+    .wax-calligraphy-line input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: var(--serif);
+      font-size: 14px;
+      color: var(--ink);
+      letter-spacing: 0.04em;
+    }
+
+    .wax-calligraphy-line input::placeholder {
+      color: #4A4034;
+    }
+
+    .wax-arrow-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 16px;
+      cursor: pointer;
+      padding: 0 4px;
+      transition: transform 220ms var(--ease-film), color 220ms var(--ease-film);
+    }
+
+    .wax-arrow-btn:hover {
+      transform: translateX(3px);
+      color: var(--vermilion);
+    }
+
+    /* ==========================================================================
+       STATE 3: CHAMFERED OCTAGONAL PRISMATIC CRYSTAL MICA CARD (opus_codex_03 1:1!)
+       ========================================================================== */
+    .mica-stage {
+      position: fixed;
+      top: 50%;
+      right: max(4vw, 36px);
+      width: min(556px, 47vw);
+      z-index: 26;
+      transform: translateY(-48%) translateX(24px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 520ms var(--ease-film), transform 560ms var(--ease-film);
+      user-select: text;
+    }
+
+    body[data-scene="software"] .mica-stage {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(-50%) translateX(0);
+    }
+
+    /* True 45-degree Chamfered 8-Sided Crystal Polygon! */
+    .mica-crystal-shell {
+      position: relative;
+      padding: 28px 32px 26px;
+      clip-path: polygon(
+        22px 0,
+        calc(100% - 22px) 0,
+        100% 22px,
+        100% calc(100% - 22px),
+        calc(100% - 22px) 100%,
+        22px 100%,
+        0 calc(100% - 22px),
+        0 22px
+      );
+      background: linear-gradient(
+        135deg,
+        rgba(252, 254, 255, 0.66) 0%,
+        rgba(236, 245, 255, 0.54) 55%,
+        rgba(245, 249, 255, 0.68) 100%
+      );
+      backdrop-filter: blur(16px) saturate(1.18);
+      -webkit-backdrop-filter: blur(16px) saturate(1.18);
+    }
+
+    .mica-stage-shadow {
+      filter: drop-shadow(0 28px 52px rgba(38, 68, 114, 0.24));
+    }
+
+    .mica-bevel-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .mica-title-row {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .mica-main-title {
+      font-family: var(--serif);
+      font-size: 36px;
+      line-height: 42px;
+      font-weight: 500;
+      color: #1F2D3D;
+      letter-spacing: 0.01em;
+    }
+
+    .mica-pill-badge {
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(36, 52, 72, 0.34);
+      background: rgba(255, 255, 255, 0.38);
+      font-family: var(--serif);
+      font-size: 12.5px;
+      color: #243447;
+    }
+
+    .mica-lead {
+      margin-top: 10px;
+      font-family: var(--serif);
+      font-size: 14.5px;
+      line-height: 23px;
+      color: #38475A;
+    }
+
+    .mica-feature-list {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Icon + Vertical Hairline Rule + Copy (exact opus_codex_03 structure!) */
+    .mica-feature-item {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 16px;
+      align-items: center;
+    }
+
+    .mica-icon-cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #2B3B4E;
+    }
+
+    .mica-copy-cell {
+      border-left: 1px solid rgba(44, 62, 84, 0.22);
+      padding-left: 16px;
+    }
+
+    .mica-feat-head {
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 600;
+      color: #1F2D3D;
+    }
+
+    .mica-feat-sub {
+      margin-top: 3px;
+      font-family: var(--serif);
+      font-size: 12.5px;
+      line-height: 19px;
+      color: #49596C;
+    }
+
+    /* Three Unified Crystal-Outline Buttons in One Symmetrical Row */
+    .mica-btn-grid {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .mica-crystal-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 40px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(42, 60, 82, 0.36);
+      background: rgba(255, 255, 255, 0.42);
+      color: #1F2D3D;
+      font-family: var(--serif);
+      font-size: 12.5px;
+      font-weight: 500;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 240ms var(--ease-film), transform 240ms var(--ease-film), border-color 240ms var(--ease-film);
+    }
+
+    .mica-crystal-btn:hover {
+      background: rgba(255, 255, 255, 0.78);
+      border-color: rgba(36, 52, 72, 0.65);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       STATE 4: CLOUD POSTCARD, SLATTED HINOKI TEA TRAY & FLORAL WASHI FAQ
+       ========================================================================== */
+    .cloud-post-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 26;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 72px max(4vw, 32px) 18px;
+      gap: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(24px);
+      transition: opacity 540ms var(--ease-film), transform 580ms var(--ease-film);
+      user-select: text;
+    }
+
+    body[data-scene="post"] .cloud-post-stage {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .ascend-cue-btn {
+      align-self: center;
+      margin-bottom: auto;
+      appearance: none;
+      border: 1px solid rgba(86, 72, 52, 0.28);
+      background: rgba(252, 248, 239, 0.86);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--ink-warm);
+      font-family: var(--serif);
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      padding: 6px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(56, 78, 114, 0.16);
+      transition: transform 260ms var(--ease-film), background-color 260ms var(--ease-film);
+    }
+
+    .ascend-cue-btn:hover {
+      background: #FFFFFF;
+      transform: translateY(-2px);
+    }
+
+    .cloud-cards-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+      gap: 28px;
+      align-items: end;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Left: Heirloom Air-Mail Postcard with Perforated Stamp & Wavy Postmark */
+    .airmail-postcard {
+      position: relative;
+      border-radius: 6px;
+      padding: 9px;
+      transform: rotate(-1.6deg);
+      box-shadow: 0 26px 52px -16px rgba(58, 76, 112, 0.28);
+      background-image: repeating-linear-gradient(
+        -45deg,
+        #C54836 0 9px,
+        #FAF4E6 9px 19px,
+        #6684AA 19px 28px,
+        #FAF4E6 28px 38px
+      );
+    }
+
+    .postcard-inner {
+      background:
+        radial-gradient(ellipse at 70% 30%, #FDF9F0, #F5ECDA 100%);
+      border-radius: 3px;
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: 164px minmax(0, 1fr);
+      gap: 18px;
+      align-items: center;
+      position: relative;
+    }
+
+    .postcard-painting {
+      width: 164px;
+      height: 174px;
+      border-radius: 3px;
+      background: url('./assets/island-watercolor.jpg') center / cover no-repeat;
+      box-shadow: inset 0 0 0 1px rgba(138, 116, 84, 0.32), 0 6px 14px rgba(74, 56, 34, 0.12);
+    }
+
+    .postcard-right {
+      position: relative;
+      border-left: 1px solid rgba(156, 134, 102, 0.28);
+      padding-left: 18px;
+      padding-top: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Top-right Illustrated Postage Stamp + Overlapping Double-Ring Vermilion Postmark! */
+    .postage-corner {
+      position: absolute;
+      top: -10px;
+      right: -4px;
+      display: flex;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .island-stamp-box {
+      width: 56px;
+      height: 64px;
+      padding: 6px;
+      background:
+        linear-gradient(#FFFDF8, #FFFDF8) 4px 4px / calc(100% - 8px) calc(100% - 8px) no-repeat,
+        radial-gradient(circle, transparent 2.5px, #FFFDF8 3px) -5px -5px / 10px 10px;
+      filter: drop-shadow(0 2px 5px rgba(64, 48, 28, 0.20));
+    }
+
+    .island-stamp-art {
+      width: 100%;
+      height: 100%;
+      background: url('./assets/island-watercolor.jpg') center / cover no-repeat;
+      border: 1px solid rgba(124, 104, 78, 0.35);
+    }
+
+    .wavy-postmark-svg {
+      width: 88px;
+      height: 64px;
+      margin-right: -24px;
+      z-index: 2;
+      transform: rotate(-8deg);
+    }
+
+    .postcard-title {
+      font-family: var(--serif);
+      font-size: 23px;
+      font-weight: 600;
+      color: #6B3620;
+      letter-spacing: 0.02em;
+    }
+
+    .postcard-secret-btn {
+      align-self: flex-start;
+      appearance: none;
+      border: none;
+      border-bottom: 1px dashed rgba(107, 54, 32, 0.45);
+      background: transparent;
+      color: #3A2C1E;
+      font-family: var(--serif);
+      font-size: 14.5px;
+      padding-bottom: 2px;
+      cursor: pointer;
+    }
+
+    .postcard-secret-btn:hover {
+      color: var(--vermilion);
+    }
+
+    /* Perforated Postage-Stamp Social Buttons */
+    .stamp-socials {
+      margin-top: 8px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .perforated-stamp-btn {
+      appearance: none;
+      border: none;
+      padding: 9px 6px 8px;
+      background:
+        linear-gradient(#FFFDF7, #FFFDF7) 4px 4px / calc(100% - 8px) calc(100% - 8px) no-repeat,
+        radial-gradient(circle, transparent 2.4px, #FFFDF7 2.9px) -5px -5px / 10px 10px;
+      outline: 1px solid rgba(176, 150, 112, 0.30);
+      outline-offset: -6px;
+      filter: drop-shadow(0 3px 6px rgba(72, 54, 32, 0.15));
+      color: #3A2E22;
+      text-decoration: none;
+      font-family: var(--serif);
+      font-size: 11.5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: transform 220ms var(--ease-film);
+    }
+
+    .perforated-stamp-btn:hover {
+      transform: translateY(-3px);
+    }
+
+    /* Right: Slatted Hinoki Wood Tea Tray with Brass Clip, Luggage Tags & Stamp QRs (opus_codex_04 1:1!) */
+    .slatted-tea-tray {
+      position: relative;
+      padding: 44px 18px 16px;
+      border-radius: 12px;
+      /* Realistic wooden tray rim + recessed slatted bamboo/cedar drainage bars */
+      background:
+        repeating-linear-gradient(
+          180deg,
+          rgba(78, 46, 20, 0.34) 0 3px,
+          rgba(182, 128, 76, 0.28) 3px 9px
+        ) 14px 42px / calc(100% - 28px) calc(100% - 56px) no-repeat,
+        linear-gradient(180deg, #BA8552 0%, #9A6638 65%, #7D4F27 100%);
+      border: 2px solid #6E4420;
+      box-shadow:
+        0 26px 52px -16px rgba(52, 70, 104, 0.30),
+        inset 0 2px 2px rgba(255, 224, 182, 0.45),
+        inset 0 -5px 10px rgba(48, 26, 10, 0.45);
+    }
+
+    /* Pinned Deckle Washi Sign with Brass Binder Clip protruding above the tray! */
+    .pinned-tea-sign {
+      position: absolute;
+      top: -18px;
+      right: 18px;
+      left: 118px;
+      background: #FAF3E2;
+      padding: 11px 16px;
+      border-radius: 3px;
+      filter: url(#washi-deckle-filter) drop-shadow(0 6px 12px rgba(52, 32, 14, 0.22));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brass-clip-svg {
+      position: absolute;
+      top: -28px;
+      right: 112px;
+      width: 28px;
+      height: 26px;
+      z-index: 3;
+      filter: drop-shadow(0 2px 4px rgba(42, 24, 8, 0.3));
+    }
+
+    /* Celadon Matcha Cup Illustration on Top-Left of Tea Tray */
+    .tray-cup-ornament {
+      position: absolute;
+      top: -22px;
+      left: 18px;
+      width: 88px;
+      height: 64px;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 10px rgba(42, 24, 8, 0.32));
+    }
+
+    .tea-sign-title {
+      font-family: var(--serif);
+      font-size: 18.5px;
+      font-weight: 600;
+      color: #543318;
+      letter-spacing: 0.04em;
+    }
+
+    /* Bottom row inside tray: 3 Grommet Luggage Tags + 2 Perforated Vermilion QR Stamps */
+    .tray-items-grid {
+      margin-top: 8px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) repeat(2, 74px);
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .luggage-tea-tag {
+      position: relative;
+      appearance: none;
+      border: 1px solid rgba(138, 104, 66, 0.48);
+      background: linear-gradient(180deg, #FAF2E1 0%, #EFE2C8 100%);
+      clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%, 0 12px);
+      padding: 16px 6px 9px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3px;
+      cursor: pointer;
+      filter: drop-shadow(0 4px 8px rgba(42, 24, 8, 0.28));
+      transition: transform 220ms var(--ease-film);
+    }
+
+    /* Brass Grommet Hole at top of luggage tag */
+    .luggage-tea-tag::before {
+      content: '';
+      position: absolute;
+      top: 5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #8B5A2B;
+      border: 1.5px solid #D4A24E;
+    }
+
+    .luggage-tea-tag:hover,
+    .luggage-tea-tag.selected {
+      transform: translateY(-3px);
+      background: #FFFDF8;
+    }
+
+    .tag-label-cn {
+      font-family: var(--serif);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #4A3018;
+    }
+
+    .tag-price-cn {
+      font-family: var(--serif);
+      font-size: 11px;
+      color: #8C4426;
+    }
+
+    .qr-stamp-card {
+      appearance: none;
+      border: none;
+      padding: 7px 6px 6px;
+      background:
+        linear-gradient(#FAF4E6, #FAF4E6) 4px 4px / calc(100% - 8px) calc(100% - 8px) no-repeat,
+        radial-gradient(circle, transparent 2.3px, #FAF4E6 2.8px) -4.5px -4.5px / 9px 9px;
+      outline: 1px solid rgba(166, 58, 40, 0.24);
+      outline-offset: -5px;
+      filter: drop-shadow(0 4px 8px rgba(42, 24, 8, 0.30));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3px;
+      cursor: pointer;
+      transition: transform 220ms var(--ease-film);
+    }
+
+    .qr-stamp-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .qr-stamp-label {
+      font-family: var(--serif);
+      font-size: 11px;
+      font-weight: 600;
+      color: #6B3620;
+    }
+
+    /* Bottom Deckle Floral Washi FAQ Strip */
+    .washi-faq-ribbon {
+      position: relative;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 13px 24px;
+      display: grid;
+      grid-template-columns: 126px minmax(0, 1fr);
+      gap: 20px;
+      align-items: center;
+    }
+
+    .washi-faq-bg {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: rgba(250, 245, 234, 0.90);
+      filter: url(#washi-deckle-filter) drop-shadow(0 14px 28px rgba(54, 74, 110, 0.18));
+    }
+
+    .faq-head-col {
+      border-right: 1px solid rgba(138, 116, 84, 0.30);
+      padding-right: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .faq-ribbon-title {
+      font-family: var(--serif);
+      font-size: 21px;
+      font-weight: 600;
+      color: #543318;
+    }
+
+    .faq-rows-col {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .faq-ribbon-row {
+      display: grid;
+      grid-template-columns: minmax(195px, 33%) minmax(0, 1fr);
+      gap: 14px;
+      padding: 4.5px 0;
+      font-family: var(--serif);
+      font-size: 12.5px;
+      line-height: 18px;
+      border-bottom: 1px solid rgba(138, 118, 88, 0.20);
+    }
+
+    .faq-ribbon-row:last-child {
+      border-bottom: none;
+    }
+
+    /* Mobile Portrait Dock & Responsive Adaptation */
+    .mobile-scene-dock {
+      display: none;
+    }
+
+    .toast-banner {
+      position: fixed;
+      left: 50%;
+      top: 22px;
+      transform: translate(-50%, -14px);
+      z-index: 60;
+      padding: 8px 18px;
+      border-radius: 3px;
+      background: rgba(252, 248, 238, 0.96);
+      border: 1px solid rgba(168, 138, 94, 0.48);
+      box-shadow: 0 12px 28px rgba(44, 68, 108, 0.2);
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 13px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 260ms var(--ease-film), transform 260ms var(--ease-film);
+    }
+
+    .toast-banner.visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (max-width: 859px) {
+      .sky-topbar {
+        top: 14px;
+        left: 16px;
+        right: 16px;
+      }
+
+      .sky-brand-title { font-size: 20px; }
+      .sky-brand-sub, .museum-label, .home-dive-cue { display: none; }
+
+      .home-poetic-corner {
+        left: 18px;
+        right: 18px;
+        bottom: 72px;
+      }
+
+      .home-poetic-title { font-size: 18px; line-height: 26px; }
+
+      .mobile-scene-dock {
+        position: fixed;
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        z-index: 35;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 6px;
+        padding: 6px;
+        border-radius: 6px;
+        background: rgba(250, 245, 235, 0.90);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 252, 244, 0.8);
+        box-shadow: 0 12px 28px rgba(46, 72, 114, 0.2);
+      }
+
+      .mobile-dock-btn {
+        appearance: none;
+        border: none;
+        background: transparent;
+        color: var(--ink-sub);
+        font-family: var(--serif);
+        font-size: 12px;
+        padding: 7px 4px;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+
+      .mobile-dock-btn.active {
+        background: #FFFDF8;
+        color: #7D4416;
+        font-weight: 600;
+      }
+
+      .washi-stage,
+      .washi-stage[data-view="shelf"],
+      .mica-stage {
+        top: auto;
+        left: 10px;
+        right: 10px;
+        bottom: 62px;
+        width: auto;
+        transform: translateY(24px);
+      }
+
+      body[data-scene="materials"] .washi-stage,
+      body[data-scene="software"] .mica-stage {
+        transform: translateY(0);
+      }
+
+      .washi-spine-tabs {
+        position: static;
+        flex-direction: row;
+        margin-bottom: 4px;
+      }
+
+      .spine-tab {
+        writing-mode: horizontal-tb;
+        width: auto;
+        padding: 6px 12px;
+        border-right: 1px solid rgba(176, 146, 102, 0.42);
+        border-bottom: none;
+        border-radius: 6px 6px 0 0;
+      }
+
+      .washi-paper-shell,
+      .mica-crystal-shell {
+        padding: 18px 16px;
+        max-height: 52dvh;
+      }
+
+      .washi-stage[data-view="shelf"] .washi-paper-shell {
+        padding: 0;
+      }
+
+      .washi-scroll-inner,
+      .washi-stage[data-view="shelf"] .washi-scroll-inner {
+        max-height: 48dvh;
+      }
+
+      .rack-search-box,
+      .rack-mini-prop,
+      .rack-prop-spacer {
+        display: none;
+      }
+
+      .rack-merch-stage,
+      .rack-plank-face {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        padding-left: 12px;
+        padding-right: 12px;
+      }
+
+      .open-book-3d,
+      .kraft-tickets-grid,
+      .mica-btn-grid,
+      .cloud-cards-row,
+      .postcard-inner,
+      .washi-faq-ribbon,
+      .faq-ribbon-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .postcard-painting,
+      .tray-cup-ornament {
+        display: none;
+      }
+
+      .postcard-right {
+        border-left: none;
+        padding-left: 0;
+      }
+
+      .pinned-tea-sign {
+        left: 16px;
+      }
+
+      .tray-items-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .cloud-post-stage {
+        top: 38dvh;
+        bottom: 62px;
+        padding: 12px;
+        overflow-y: auto;
+        justify-content: flex-start;
+      }
+
+      .airmail-postcard { transform: none; }
+    }
+  </style>
+</head>
+<body data-scene="home">
+  <!-- SVG Filter Definitions for Authentic Hand-Torn Deckle Washi Paper Edges -->
+  <svg class="svg-defs" aria-hidden="true">
+    <defs>
+      <filter id="washi-deckle-filter" x="-4%" y="-4%" width="108%" height="108%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="4" seed="11" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="5.5" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <div id="canvas-wrap"></div>
+  <svg id="leader-svg" class="leader-svg" aria-hidden="true"></svg>
+
+  <header class="sky-topbar">
+    <button type="button" class="sky-brand" id="brand-home-btn" aria-label="回到浮岛全景">
+      <span class="sky-brand-title">callme小祖</span>
+      <span class="sky-brand-sub" id="brand-sub-text">浮岛书屋与造物工坊</span>
+    </button>
+
+    <nav class="sky-langs" aria-label="语言切换">
+      <button type="button" class="sky-lang-btn active" data-lang="zh">中</button>
+      <span>/</span>
+      <button type="button" class="sky-lang-btn" data-lang="en">EN</button>
+      <span>/</span>
+      <button type="button" class="sky-lang-btn" data-lang="ja">日</button>
+      <span>/</span>
+      <button type="button" class="sky-lang-btn" data-lang="ko">한</button>
+    </nav>
+  </header>
+
+  <!-- STATE 1: Panoramic Establishing Sky Overlay -->
+  <div class="home-overlay" id="home-overlay">
+    <button type="button" class="museum-label" id="lbl-materials" data-goto="materials">
+      <span class="num">01</span><span id="lbl-txt-materials">整理的资料</span>
+    </button>
+    <button type="button" class="museum-label" id="lbl-software" data-goto="software">
+      <span class="num">02</span><span id="lbl-txt-software">我做的软件</span>
+    </button>
+    <button type="button" class="museum-label" id="lbl-follow" data-goto="post">
+      <span class="num">03</span><span id="lbl-txt-follow">关注小祖</span>
+    </button>
+    <button type="button" class="museum-label" id="lbl-tip" data-goto="post">
+      <span class="num">04</span><span id="lbl-txt-tip">午后茶歇</span>
+    </button>
+
+    <div class="home-poetic-corner">
+      <p class="home-poetic-title" id="home-poetic-title">少而精的东西，放在云上的小屋里。</p>
+      <p class="home-poetic-meta" id="home-poetic-meta">774 条实证 · 1 款开源软件 · 一杯午后茶</p>
+    </div>
+
+    <button type="button" class="home-dive-cue" id="dive-cloud-btn">
+      <span class="dive-hairline"></span>
+      <span id="dive-cue-label">向下 · 潜入云海</span>
+    </button>
+  </div>
+
+  <!-- STATE 2: Hand-Torn Deckle Washi Scroll (Two-Level: Wooden Shelf Catalog -> Book Detail) -->
+  <section class="washi-stage" id="washi-stage" aria-label="整理的资料书架">
+    <div class="washi-spine-tabs" id="washi-spine-tabs"></div>
+    <div class="washi-paper-shell">
+      <div class="washi-deckle-bg"></div>
+      <div class="washi-gold-lip"></div>
+      <div class="washi-scroll-inner" id="washi-sheet-content"></div>
+    </div>
+  </section>
+
+  <!-- STATE 3: Chamfered Octagonal Prismatic Crystal Mica Card -->
+  <section class="mica-stage mica-stage-shadow" id="mica-stage" aria-label="独立软件造物台">
+    <div class="mica-crystal-shell">
+      <svg class="mica-bevel-svg" viewBox="0 0 560 440" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="prism-edge" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="rgba(255,255,255,0.92)" />
+            <stop offset="52%" stop-color="rgba(255,255,255,0.55)" />
+            <stop offset="76%" stop-color="rgba(255,204,176,0.95)" />
+            <stop offset="86%" stop-color="rgba(255,244,172,0.95)" />
+            <stop offset="94%" stop-color="rgba(168,240,224,0.95)" />
+            <stop offset="100%" stop-color="rgba(186,208,255,0.95)" />
+          </linearGradient>
+        </defs>
+        <polygon
+          points="22,2 538,2 558,22 558,418 538,438 22,438 2,418 2,22"
+          fill="none"
+          stroke="url(#prism-edge)"
+          stroke-width="2.4"
+        />
+        <polygon
+          points="26,9 534,9 551,26 551,414 534,431 26,431 9,414 9,26"
+          fill="none"
+          stroke="rgba(255,255,255,0.46)"
+          stroke-width="1"
+        />
+      </svg>
+      <div id="mica-card-content" style="position: relative; z-index: 3;"></div>
+    </div>
+  </section>
+
+  <!-- STATE 4: Cloud-Sea Postcard, Slatted Cedar Tea Tray & Floral Washi FAQ -->
+  <section class="cloud-post-stage" id="cloud-post-stage" aria-label="云海邮局与午后茶歇">
+    <button type="button" class="ascend-cue-btn" id="ascend-home-btn">↑ 升回云上书屋</button>
+    <div class="cloud-cards-row" id="cloud-cards-mount"></div>
+    <div class="washi-faq-ribbon">
+      <div class="washi-faq-bg"></div>
+      <div id="washi-faq-head" class="faq-head-col"></div>
+      <div id="washi-faq-rows" class="faq-rows-col"></div>
+    </div>
+  </section>
+
+  <nav class="mobile-scene-dock" aria-label="场景切换">
+    <button type="button" class="mobile-dock-btn active" data-mobile-scene="home">云上全景</button>
+    <button type="button" class="mobile-dock-btn" data-mobile-scene="materials">01 书架</button>
+    <button type="button" class="mobile-dock-btn" data-mobile-scene="software">02 软件</button>
+    <button type="button" class="mobile-dock-btn" data-mobile-scene="post">03 雲上局</button>
+  </nav>
+
+  <div id="cloud-veil" class="cloud-veil" aria-hidden="true"></div>
+  <div class="film-grain" aria-hidden="true"></div>
+  <div id="toast-banner" class="toast-banner" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
